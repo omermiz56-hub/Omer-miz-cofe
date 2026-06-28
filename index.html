@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הבית קפה של עומר מיז</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFFBF2;
+    --ink:#2B1810;
+    --citrus:#FF7A3D;
+    --tile:#0FA889;
+    --honey:#FFC23D;
+    --hibiscus:#FF4D6A;
+    --paper: #FFF1D6;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Heebo', sans-serif;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--honey); color:var(--ink);}
+
+  h1,h2,h3,.display{
+    font-family:'Frank Ruhl Libre', serif;
+    font-weight:900;
+    letter-spacing:-0.01em;
+  }
+
+  a{color:inherit; text-decoration:none;}
+  img{display:block; max-width:100%;}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:3px solid var(--tile);
+    outline-offset:3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:var(--cream);
+    border-bottom:3px solid var(--ink);
+  }
+  .navbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px;
+    max-width:1180px; margin:0 auto;
+  }
+  .logo{
+    font-family:'Frank Ruhl Libre', serif;
+    font-weight:900;
+    font-size:1.5rem;
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo .dot{
+    width:12px;height:12px;border-radius:50%;
+    background:var(--citrus);
+    display:inline-block;
+  }
+  .navlinks{
+    display:flex; gap:32px;
+    font-size:0.98rem; font-weight:500;
+  }
+  .logo{font-size:1.7rem;}
+  .logo b{
+    font-weight:900;
+    color:var(--citrus);
+  }
+  .navlinks a{
+    position:relative;
+    padding-bottom:4px;
+  }
+  .navlinks a::after{
+    content:'';
+    position:absolute; right:0; bottom:0;
+    width:0%; height:2px;
+    background:var(--citrus);
+    transition:width 0.25s ease;
+  }
+  .navlinks a:hover::after{width:100%;}
+  .navcta{
+    background:var(--ink); color:var(--cream);
+    padding:10px 22px; border-radius:100px;
+    font-weight:700; font-size:0.92rem;
+    white-space:nowrap;
+  }
+  .navcta:hover{background:var(--citrus);}
+  .burger{display:none; font-size:1.6rem; background:none; border:none; color:var(--ink); cursor:pointer;}
+
+  @media (max-width:780px){
+    .navlinks{display:none;}
+    .navcta{display:none;}
+    .burger{display:block;}
+  }
+
+  /* ---------- HERO: chalkboard menu-board ---------- */
+  .hero{
+    position:relative;
+    padding:64px 0 0;
+    overflow:hidden;
+  }
+  .board{
+    background:var(--ink);
+    color:var(--cream);
+    border-radius:18px;
+    margin:0 auto;
+    max-width:1180px;
+    position:relative;
+    padding:64px 48px 80px;
+    box-shadow: 0 20px 0 -8px rgba(43,24,16,0.08);
+  }
+  .board::before{
+    /* chalk texture via subtle noise gradient */
+    content:'';
+    position:absolute; inset:0;
+    border-radius:18px;
+    background-image:
+      radial-gradient(circle at 15% 30%, rgba(255,255,255,0.025) 0, transparent 40%),
+      radial-gradient(circle at 85% 70%, rgba(255,255,255,0.02) 0, transparent 45%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    color:var(--honey);
+    font-weight:700; font-size:0.85rem;
+    letter-spacing:0.08em;
+    margin-bottom:28px;
+    border:1.5px dashed var(--honey);
+    padding:6px 16px; border-radius:100px;
+  }
+  .brand-name{
+    font-size:clamp(3.6rem, 11vw, 8.5rem);
+    line-height:0.92;
+    color:var(--cream);
+    letter-spacing:-0.02em;
+  }
+  .brand-name .pop{
+    color:var(--citrus);
+    display:block;
+    -webkit-text-stroke: 2px var(--citrus);
+  }
+  .hero-tagline{
+    margin-top:8px;
+    font-family:'Heebo', sans-serif;
+    font-weight:700;
+    font-size:clamp(1.1rem, 2.4vw, 1.5rem);
+    color:var(--honey);
+    letter-spacing:0.02em;
+  }
+  .hero-sub{
+    margin-top:26px;
+    font-size:1.2rem;
+    color:#E8DBC8;
+    max-width:42ch;
+    line-height:1.6;
+  }
+  .hero-actions{
+    margin-top:38px;
+    display:flex; gap:16px; flex-wrap:wrap;
+  }
+  .btn-primary{
+    background:var(--citrus);
+    color:var(--ink);
+    padding:16px 32px;
+    border-radius:100px;
+    font-weight:700;
+    font-size:1.02rem;
+    display:inline-block;
+    transition:transform 0.2s ease, background 0.2s ease;
+  }
+  .btn-primary:hover{background:var(--honey); transform:translateY(-2px);}
+  .btn-ghost{
+    border:1.5px solid #6B5240;
+    color:var(--cream);
+    padding:16px 32px;
+    border-radius:100px;
+    font-weight:600;
+    font-size:1.02rem;
+    transition:border-color 0.2s ease, background 0.2s;
+  }
+  .btn-ghost:hover{border-color:var(--cream); background:rgba(255,255,255,0.06);}
+
+  /* steam doodle */
+  .steam{
+    position:absolute;
+    width:3px;
+    border-radius:3px;
+    background:rgba(255,248,236,0.35);
+    bottom:0;
+  }
+  .cup-deco{
+    position:absolute;
+    left:48px; bottom:0;
+    font-size:5rem;
+    opacity:0.9;
+    transform:translateY(20%);
+  }
+  @media (max-width:780px){
+    .cup-deco{display:none;}
+    .board{padding:48px 24px 64px; border-radius:14px;}
+  }
+
+  .price-tag{
+    position:absolute;
+    top:46px; left:48px;
+    background:var(--hibiscus);
+    color:var(--cream);
+    font-family:'Frank Ruhl Libre', serif;
+    font-weight:900;
+    font-size:0.95rem;
+    padding:10px 16px;
+    border-radius:8px;
+    transform:rotate(-6deg);
+    box-shadow:0 6px 14px rgba(0,0,0,0.25);
+  }
+  @media (max-width:780px){ .price-tag{display:none;} }
+
+  /* ---------- MARQUEE STRIP ---------- */
+  .strip{
+    background:var(--honey);
+    border-top:3px solid var(--ink);
+    border-bottom:3px solid var(--ink);
+    overflow:hidden;
+    white-space:nowrap;
+    padding:14px 0;
+    margin-top:56px;
+  }
+  .strip-inner{
+    display:inline-block;
+    animation:scroll-strip 26s linear infinite;
+    font-family:'Frank Ruhl Libre', serif;
+    font-weight:700;
+    font-size:1.15rem;
+  }
+  .strip-inner span{margin:0 28px;}
+  @keyframes scroll-strip{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+
+  /* ---------- ILLUSTRATED GALLERY (pure CSS, no external images) ---------- */
+  .gallery{
+    padding:80px 0 0;
+  }
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr 1fr;
+    grid-template-rows:220px 220px;
+    gap:18px;
+  }
+  .tile{
+    border-radius:18px;
+    border:3px solid var(--ink);
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .tile .tile-label{
+    position:absolute;
+    bottom:14px; right:16px;
+    font-family:'Frank Ruhl Libre', serif;
+    font-weight:700;
+    font-size:0.95rem;
+    background:rgba(43,24,16,0.8);
+    color:var(--cream);
+    padding:5px 14px;
+    border-radius:100px;
+  }
+  .g-1{grid-row:span 2; background:linear-gradient(160deg, #5C3A26, #3B2014);}
+  .g-2{background:linear-gradient(160deg, #2B1810, #4A2E1C);}
+  .g-3{background:linear-gradient(160deg, var(--tile), #134A3F);}
+  .g-4{background:linear-gradient(160deg, #BFE3DD, #8FCBC2);}
+  .g-5{background:linear-gradient(160deg, var(--honey), #D99A2B);}
+
+  /* latte cup illustration */
+  .ill-cup{position:relative; width:120px; height:120px;}
+  .ill-cup .cup-body{
+    position:absolute; bottom:0; left:50%; transform:translateX(-50%);
+    width:96px; height:78px;
+    background:var(--cream);
+    border-radius:0 0 44px 44px;
+    border:4px solid var(--ink);
+  }
+  .ill-cup .foam{
+    position:absolute; top:0; left:50%; transform:translateX(-50%);
+    width:96px; height:30px;
+    background:#F4E4C8;
+    border-radius:50px 50px 0 0;
+    border:4px solid var(--ink);
+    border-bottom:none;
+  }
+  .ill-cup .swirl{
+    position:absolute; top:8px; left:50%; transform:translateX(-50%);
+    width:46px; height:14px;
+    border:3px solid var(--citrus);
+    border-radius:50%;
+    border-bottom-color:transparent;
+    border-left-color:transparent;
+  }
+  .ill-cup .handle{
+    position:absolute; top:38px; right:-20px;
+    width:26px; height:36px;
+    border:4px solid var(--ink);
+    border-radius:0 14px 14px 0;
+    border-right-color:var(--cream);
+  }
+  .ill-cup .steam{
+    position:absolute; top:-26px; left:50%; transform:translateX(-50%);
+    width:3px; height:24px;
+    background:rgba(255,248,236,0.5);
+    border-radius:3px;
+  }
+  .ill-cup .steam.s2{left:38%; height:18px; top:-20px;}
+  .ill-cup .steam.s3{left:62%; height:18px; top:-20px;}
+
+  /* beans pattern */
+  .ill-beans{
+    width:100%; height:100%;
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    grid-template-rows:repeat(3, 1fr);
+    gap:10px;
+    padding:20px;
+  }
+  .bean-shape{
+    background:#F2B33D;
+    border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+    position:relative;
+    opacity:0.9;
+    transform:rotate(-15deg);
+  }
+  .bean-shape::after{
+    content:'';
+    position:absolute; top:8%; left:50%;
+    width:2px; height:84%;
+    background:#2B1810;
+    transform:translateX(-50%);
+  }
+  .bean-shape:nth-child(odd){transform:rotate(20deg);}
+
+  /* espresso machine silhouette */
+  .ill-machine{position:relative; width:130px; height:110px;}
+  .ill-machine .body{
+    position:absolute; bottom:0; width:130px; height:70px;
+    background:var(--cream); border:4px solid var(--ink); border-radius:8px;
+  }
+  .ill-machine .group-head{
+    position:absolute; bottom:70px; right:18px;
+    width:26px; height:30px;
+    background:var(--cream); border:4px solid var(--ink);
+    border-bottom:none; border-radius:4px 4px 0 0;
+  }
+  .ill-machine .portafilter{
+    position:absolute; bottom:64px; right:8px;
+    width:46px; height:8px;
+    background:var(--ink); border-radius:4px;
+  }
+  .ill-machine .drip{
+    position:absolute; bottom:24px; right:30px;
+    width:3px; height:18px;
+    background:rgba(43,24,16,0.5);
+  }
+  .ill-machine .gauge{
+    position:absolute; top:10px; left:14px;
+    width:24px; height:24px;
+    border:3px solid var(--ink); border-radius:50%;
+    background:var(--cream);
+  }
+
+  /* iced coffee glass */
+  .ill-iced{position:relative; width:90px; height:120px;}
+  .ill-iced .glass{
+    position:absolute; bottom:0; left:50%; transform:translateX(-50%);
+    width:74px; height:104px;
+    background:rgba(255,255,255,0.35);
+    border:4px solid var(--ink);
+    border-radius:6px 6px 16px 16px;
+  }
+  .ill-iced .liquid{
+    position:absolute; bottom:4px; left:50%; transform:translateX(-50%);
+    width:66px; height:62px;
+    background:#5C3A26;
+    border-radius:4px 4px 14px 14px;
+  }
+  .ill-iced .cube{
+    position:absolute;
+    width:16px; height:16px;
+    background:rgba(255,255,255,0.55);
+    border:2px solid rgba(255,255,255,0.8);
+    border-radius:3px;
+  }
+  .ill-iced .c1{bottom:64px; left:18px; transform:rotate(12deg);}
+  .ill-iced .c2{bottom:74px; left:42px; transform:rotate(-10deg);}
+  .ill-iced .straw{
+    position:absolute; top:-18px; left:60%; transform:translateX(-50%) rotate(8deg);
+    width:8px; height:80px;
+    background:var(--citrus);
+    border-radius:4px;
+  }
+
+  /* croissant */
+  .ill-croissant{
+    width:110px; height:60px;
+    position:relative;
+  }
+  .ill-croissant::before{
+    content:'🥐';
+    font-size:4.2rem;
+    position:absolute; top:-26px; left:0;
+    filter: drop-shadow(0 4px 0 rgba(0,0,0,0.15));
+  }
+
+  @media (max-width:880px){
+    .gallery-grid{grid-template-columns:1fr 1fr; grid-template-rows:160px 160px 160px;}
+    .g-1{grid-row:span 1; grid-column:span 2; height:220px;}
+  }
+  @media (max-width:560px){
+    .gallery-grid{grid-template-columns:1fr; grid-template-rows:auto;}
+    .g-1{grid-column:span 1;}
+    .tile{height:220px;}
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about{
+    padding:100px 0 90px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+    align-items:center;
+  }
+  @media (max-width:880px){
+    .about{grid-template-columns:1fr; gap:40px; padding:70px 0;}
+  }
+  .about-visual{
+    aspect-ratio:4/5;
+    border-radius:24px;
+    background:linear-gradient(155deg, var(--tile) 0%, #134A3F 100%);
+    position:relative;
+    overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .about-visual .bean{
+    position:absolute;
+    width:60px; height:84px;
+    border-radius:50% 50% 50% 50%/55% 55% 45% 45%;
+    background:#3B2014;
+    opacity:0.5;
+  }
+  .about-visual .ring{
+    width:230px; height:230px;
+    border-radius:50%;
+    border:3px dashed rgba(255,248,236,0.4);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .about-visual .ring-inner{
+    font-family:'Frank Ruhl Libre', serif;
+    font-weight:900;
+    font-size:1.4rem;
+    color:var(--cream);
+    text-align:center;
+    line-height:1.3;
+  }
+  .kicker{
+    color:var(--citrus);
+    font-weight:700;
+    letter-spacing:0.06em;
+    font-size:0.9rem;
+    margin-bottom:14px;
+    display:block;
+  }
+  .about h2{
+    font-size:clamp(1.9rem, 4vw, 2.8rem);
+    line-height:1.15;
+    margin-bottom:22px;
+  }
+  .about p{
+    font-size:1.08rem;
+    line-height:1.75;
+    color:#3E2A1C;
+    max-width:46ch;
+  }
+  .about p + p{margin-top:16px;}
+
+  .stat-row{
+    display:flex; gap:36px;
+    margin-top:36px;
+    flex-wrap:wrap;
+  }
+  .stat b{
+    font-family:'Frank Ruhl Libre', serif;
+    font-size:2rem;
+    color:var(--tile);
+    display:block;
+  }
+  .stat span{
+    font-size:0.88rem;
+    color:#7A6450;
+  }
+
+  /* ---------- MENU ---------- */
+  .menu{
+    padding:90px 0 100px;
+    background:var(--ink);
+    color:var(--cream);
+    clip-path: polygon(0 28px, 100% 0, 100% calc(100% - 28px), 0 100%);
+    margin-top:-20px;
+  }
+  .menu-head{
+    text-align:center;
+    margin-bottom:56px;
+  }
+  .menu-head .kicker{color:var(--honey); text-align:center;}
+  .menu-head h2{font-size:clamp(2rem,4.5vw,3rem); color:var(--cream);}
+
+  .menu-tabs{
+    display:flex; justify-content:center;
+    gap:12px; margin-bottom:50px;
+    flex-wrap:wrap;
+  }
+  .tab-btn{
+    background:transparent;
+    border:1.5px solid #6B5240;
+    color:#D9C8B4;
+    padding:10px 22px;
+    border-radius:100px;
+    font-weight:600;
+    font-size:0.95rem;
+    cursor:pointer;
+    transition:all 0.2s ease;
+    font-family:'Heebo', sans-serif;
+  }
+  .tab-btn.active{
+    background:var(--citrus);
+    border-color:var(--citrus);
+    color:var(--ink);
+  }
+  .tab-btn:hover:not(.active){border-color:var(--cream); color:var(--cream);}
+
+  .menu-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:0 56px;
+  }
+  @media (max-width:780px){ .menu-grid{grid-template-columns:1fr;} }
+
+  .menu-item{
+    display:flex; justify-content:space-between; align-items:baseline;
+    gap:16px;
+    padding:20px 0;
+    border-bottom:1px dotted #6B5240;
+    cursor:pointer;
+    transition:padding-right 0.2s ease, opacity 0.2s ease;
+    background:none;
+    border-top:none; border-left:none; border-right:none;
+    width:100%;
+    text-align:right;
+    font-family:'Heebo', sans-serif;
+    color:var(--cream);
+  }
+  .menu-item:hover{
+    padding-right:10px;
+    opacity:0.85;
+  }
+  .menu-item:hover .name{color:var(--citrus);}
+
+  /* ---------- ITEM MODAL ---------- */
+  .modal-overlay{
+    position:fixed; inset:0;
+    background:rgba(43,24,16,0.72);
+    z-index:200;
+    display:flex; align-items:center; justify-content:center;
+    padding:24px;
+    opacity:0; visibility:hidden;
+    transition:opacity 0.25s ease;
+  }
+  .modal-overlay.open{opacity:1; visibility:visible;}
+  .modal-card{
+    background:var(--cream);
+    color:var(--ink);
+    border-radius:22px;
+    max-width:440px; width:100%;
+    padding:36px;
+    position:relative;
+    transform:translateY(16px) scale(0.97);
+    transition:transform 0.25s ease;
+    border:3px solid var(--ink);
+  }
+  .modal-overlay.open .modal-card{transform:translateY(0) scale(1);}
+  .modal-close{
+    position:absolute; top:18px; left:18px;
+    width:34px; height:34px;
+    border-radius:50%;
+    background:var(--ink); color:var(--cream);
+    border:none; font-size:1.1rem; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .modal-close:hover{background:var(--citrus);}
+  .modal-icon{font-size:2.4rem; margin-bottom:14px;}
+  .modal-card h3{font-size:1.5rem; margin-bottom:6px;}
+  .modal-price{
+    font-family:'Frank Ruhl Libre', serif;
+    color:var(--hibiscus);
+    font-weight:900;
+    font-size:1.3rem;
+    margin-bottom:16px;
+  }
+  .modal-desc{font-size:1rem; line-height:1.65; color:#3E2A1C; margin-bottom:18px;}
+  .modal-tags{display:flex; gap:8px; flex-wrap:wrap;}
+  .modal-tag{
+    background:var(--paper);
+    border:1px solid var(--ink);
+    padding:5px 14px;
+    border-radius:100px;
+    font-size:0.82rem;
+    font-weight:600;
+  }
+  .menu-item .name{
+    font-weight:700; font-size:1.08rem;
+  }
+  .menu-item .desc{
+    font-size:0.88rem; color:#D4C2AC;
+    margin-top:4px;
+    max-width:34ch;
+  }
+  .menu-item .price{
+    font-family:'Frank Ruhl Libre', serif;
+    font-weight:700;
+    color:var(--honey);
+    font-size:1.05rem;
+    white-space:nowrap;
+  }
+  .menu-panel{display:none;}
+  .menu-panel.active{display:block; animation:fade-in 0.35s ease;}
+  @keyframes fade-in{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  /* ---------- GALLERY / VIBE ---------- */
+  .vibe{
+    padding:100px 0;
+  }
+  .vibe-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:48px; flex-wrap:wrap; gap:20px;
+  }
+  .vibe h2{font-size:clamp(1.9rem,4vw,2.6rem);}
+  .vibe-cards{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:24px;
+  }
+  @media (max-width:880px){ .vibe-cards{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .vibe-cards{grid-template-columns:1fr;} }
+
+  .vibe-card{
+    border-radius:20px;
+    padding:32px 26px;
+    min-height:220px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    transition:transform 0.25s ease;
+  }
+  .vibe-card:hover{transform:translateY(-6px);}
+  .vibe-card .icon{font-size:2.2rem;}
+  .vibe-card h3{font-size:1.25rem; margin-top:16px;}
+  .vibe-card p{font-size:0.93rem; line-height:1.55; margin-top:8px; opacity:0.85;}
+  .vc-1{background:var(--citrus); color:var(--ink);}
+  .vc-2{background:var(--tile); color:var(--cream);}
+  .vc-3{background:var(--honey); color:var(--ink);}
+  .vc-4{background:var(--hibiscus); color:var(--cream);}
+  .vc-5{background:var(--paper); color:var(--ink); border:2px solid var(--ink);}
+  .vc-6{background:var(--ink); color:var(--cream);}
+
+  /* ---------- HOURS + LOCATION ---------- */
+  .info{
+    padding:90px 0;
+    background:var(--paper);
+    border-top:3px solid var(--ink);
+    border-bottom:3px solid var(--ink);
+  }
+  .info-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+  }
+  @media (max-width:880px){ .info-grid{grid-template-columns:1fr; gap:40px;} }
+  .hours-row{
+    display:flex; justify-content:space-between;
+    padding:14px 0;
+    border-bottom:1px solid rgba(43,24,16,0.15);
+    font-size:1.02rem;
+  }
+  .hours-row .day{font-weight:700;}
+  .hours-row .time{color:#6B5240;}
+  .hours-row.today{color:var(--hibiscus);}
+  .hours-row.today .day, .hours-row.today .time{color:var(--hibiscus);}
+
+  .addr-card{
+    background:var(--ink);
+    color:var(--cream);
+    border-radius:20px;
+    padding:36px;
+  }
+  .addr-card h3{font-size:1.4rem; margin-bottom:18px;}
+  .addr-line{display:flex; gap:12px; align-items:flex-start; margin-bottom:16px; font-size:0.98rem; line-height:1.5;}
+  .addr-line .ic{color:var(--honey); font-size:1.1rem;}
+
+  /* ---------- CTA / FOOTER ---------- */
+  .cta-final{
+    padding:110px 0;
+    text-align:center;
+  }
+  .cta-final h2{
+    font-size:clamp(2.2rem, 6vw, 3.6rem);
+    max-width:18ch;
+    margin:0 auto 28px;
+    line-height:1.1;
+  }
+  .cta-final h2 .accent{color:var(--citrus);}
+
+  footer{
+    background:var(--ink);
+    color:#D4C2AC;
+    padding:56px 0 28px;
+  }
+  .foot-grid{
+    display:flex; justify-content:space-between;
+    flex-wrap:wrap; gap:32px;
+    padding-bottom:36px;
+    border-bottom:1px solid #3E2A1C;
+  }
+  .foot-logo{
+    font-family:'Frank Ruhl Libre', serif;
+    color:var(--cream);
+    font-size:1.5rem; font-weight:900;
+    margin-bottom:10px;
+  }
+  .foot-col h4{color:var(--cream); font-size:0.95rem; margin-bottom:14px;}
+  .foot-col a{display:block; font-size:0.9rem; margin-bottom:10px; color:#D4C2AC; transition:color 0.2s;}
+  .foot-col a:hover{color:var(--citrus);}
+  .foot-bottom{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    padding-top:24px;
+    font-size:0.82rem;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="navbar">
+    <div class="logo">עומר<b>מיז</b></div>
+    <div class="navlinks">
+      <a href="#about">הסיפור</a>
+      <a href="#menu">תפריט</a>
+      <a href="#vibe">האווירה</a>
+      <a href="#info">מתי ואיפה</a>
+    </div>
+    <a href="#info" class="navcta">להזמין שולחן</a>
+    <button class="burger" aria-label="תפריט">☰</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="board">
+      <div class="price-tag">הפוך בלי<br>תור ⟶ ₪14</div>
+      <span class="eyebrow">● פתוח עכשיו · רחוב הקפה, תל אביב</span>
+      <h1 class="brand-name">עומר<span class="pop">מיז</span></h1>
+      <div class="hero-tagline">קפה טוב. בלי דרמות.</div>
+      <p class="hero-sub">פינה צבעונית באמצע היום, לאנשים שבאים לכוס אחת ונשארים לשלוש. קלייה טרייה, מוזיקה טובה, ואין פה מי שיזרז אתכם.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn-primary">לתפריט המלא</a>
+        <a href="#info" class="btn-ghost">איפה אנחנו</a>
+      </div>
+      <div class="cup-deco">☕</div>
+    </div>
+  </div>
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip-inner">
+      <span>☕ קפה שחור</span><span>🍋 לימונדה ביתית</span><span>🥐 קרואסון חמאה</span><span>🧊 קר ומועצם</span><span>🍰 עוגת שוקולד</span><span>☕ קפה שחור</span><span>🍋 לימונדה ביתית</span><span>🥐 קרואסון חמאה</span><span>🧊 קר ומועצם</span><span>🍰 עוגת שוקולד</span>
+    </div>
+  </div>
+</section>
+
+<section class="gallery">
+  <div class="wrap">
+    <div class="gallery-grid">
+      <div class="tile g-1">
+        <div class="ill-cup">
+          <span class="steam"></span><span class="steam s2"></span><span class="steam s3"></span>
+          <div class="foam"><div class="swirl"></div></div>
+          <div class="cup-body"></div>
+          <div class="handle"></div>
+        </div>
+        <span class="tile-label">הפוך טרי</span>
+      </div>
+      <div class="tile g-2">
+        <div class="ill-beans">
+          <div class="bean-shape"></div><div class="bean-shape"></div><div class="bean-shape"></div><div class="bean-shape"></div>
+          <div class="bean-shape"></div><div class="bean-shape"></div><div class="bean-shape"></div><div class="bean-shape"></div>
+        </div>
+        <span class="tile-label">קלייה טרייה</span>
+      </div>
+      <div class="tile g-3">
+        <div class="ill-machine">
+          <div class="gauge"></div>
+          <div class="group-head"></div>
+          <div class="portafilter"></div>
+          <div class="drip"></div>
+          <div class="body"></div>
+        </div>
+        <span class="tile-label">מאחורי הבר</span>
+      </div>
+      <div class="tile g-4">
+        <div class="ill-iced">
+          <div class="straw"></div>
+          <div class="glass"></div>
+          <div class="liquid"></div>
+          <div class="cube c1"></div>
+          <div class="cube c2"></div>
+        </div>
+        <span class="tile-label">קר ומועצם</span>
+      </div>
+      <div class="tile g-5">
+        <div class="ill-croissant"></div>
+        <span class="tile-label">נאפה כל בוקר</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;">
+    <div class="about-visual">
+      <div class="ring"><div class="ring-inner">נוסד<br>ב-2019<br>בלי תוכנית עסקית</div></div>
+    </div>
+    <div>
+      <span class="kicker">איך זה התחיל</span>
+      <h2>בית קפה שנולד מתוך עקשנות, לא מתוך מחקר שוק</h2>
+      <p>עומר פתח את המקום הזה כי הוא לא מצא קפה טוב מספיק קרוב לבית. זה היה הכל. בלי יועצים, בלי פוקוס גרופ — רק מכונת אספרסו טובה, שולחנות עץ ישנים, ואמון שאם הקפה יהיה אמיתי, האנשים יבואו.</p>
+      <p>היום זה המקום שבו פוגשים חברים בלי לתאם מראש, עובדים מהבית כשהבית משעמם, ופותחים יום עם קצת יותר אנרגייה.</p>
+      <div class="stat-row">
+        <div class="stat"><b>2019</b><span>שנת ההקמה</span></div>
+        <div class="stat"><b>06:30</b><span>פתיחה כל בוקר</span></div>
+        <div class="stat"><b>100%</b><span>קלייה מקומית</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="menu-head">
+      <span class="kicker">מה שותים פה</span>
+      <h2>התפריט</h2>
+    </div>
+
+    <div class="menu-tabs">
+      <button class="tab-btn active" data-tab="hot">חם</button>
+      <button class="tab-btn" data-tab="cold">קר</button>
+      <button class="tab-btn" data-tab="food">לנשנש</button>
+    </div>
+
+    <div class="menu-panel active" data-panel="hot">
+      <div class="menu-grid">
+        <button class="menu-item" data-item="espresso">
+          <div><div class="name">אספרסו</div><div class="desc">קלייה כהה, גוף מלא, בלי מים מוסיפים</div></div>
+          <div class="price">₪10</div>
+        </button>
+        <button class="menu-item" data-item="hafuch">
+          <div><div class="name">הפוך</div><div class="desc">חלב מוקצף, מומלץ עם קינמון</div></div>
+          <div class="price">₪14</div>
+        </button>
+        <button class="menu-item" data-item="cappuccino">
+          <div><div class="name">קפוצ'ינו</div><div class="desc">קצף עבה, אבקת קקאו על הראש</div></div>
+          <div class="price">₪14</div>
+        </button>
+        <button class="menu-item" data-item="filter">
+          <div><div class="name">פילטר היום</div><div class="desc">פולים מתחלפים, שואלים את הבריסטה</div></div>
+          <div class="price">₪16</div>
+        </button>
+        <button class="menu-item" data-item="herbal">
+          <div><div class="name">תה צמחים</div><div class="desc">מנטה, זוטה או לואיזה, עלים טריים</div></div>
+          <div class="price">₪12</div>
+        </button>
+        <button class="menu-item" data-item="hotchoc">
+          <div><div class="name">שוקו חם</div><div class="desc">שוקולד 70%, לא מתקרבים לתחליפים</div></div>
+          <div class="price">₪16</div>
+        </button>
+      </div>
+    </div>
+
+    <div class="menu-panel" data-panel="cold">
+      <div class="menu-grid">
+        <button class="menu-item" data-item="icedcoffee">
+          <div><div class="name">קפה קר</div><div class="desc">מוגש על קרח, חלב לבחירה</div></div>
+          <div class="price">₪16</div>
+        </button>
+        <button class="menu-item" data-item="icedlatte">
+          <div><div class="name">איס לאטה</div><div class="desc">שתי שוטים, חלב שקדים אופציה חינם</div></div>
+          <div class="price">₪18</div>
+        </button>
+        <button class="menu-item" data-item="lemonade">
+          <div><div class="name">לימונדה ביתית</div><div class="desc">לימון סחוט, נענע, בלי תוספת סוכר</div></div>
+          <div class="price">₪15</div>
+        </button>
+        <button class="menu-item" data-item="coldbrew">
+          <div><div class="name">קולד ברו 12 שעות</div><div class="desc">חליטה איטית, חד וחלק</div></div>
+          <div class="price">₪18</div>
+        </button>
+      </div>
+    </div>
+
+    <div class="menu-panel" data-panel="food">
+      <div class="menu-grid">
+        <button class="menu-item" data-item="croissant">
+          <div><div class="name">קרואסון חמאה</div><div class="desc">נאפה כל בוקר, אפוי בעצמנו</div></div>
+          <div class="price">₪13</div>
+        </button>
+        <button class="menu-item" data-item="shakshuka">
+          <div><div class="name">שקשוקה</div><div class="desc">עגבניות, פלפל, חלה לצד</div></div>
+          <div class="price">₪38</div>
+        </button>
+        <button class="menu-item" data-item="chocolatecake">
+          <div><div class="name">עוגת שוקולד</div><div class="desc">לחה, עם קצת מלח אטלנטי על הקרם</div></div>
+          <div class="price">₪22</div>
+        </button>
+        <button class="menu-item" data-item="housesalad">
+          <div><div class="name">סלט בית</div><div class="desc">עלים, גבינת עיזים, אגוזים קלויים</div></div>
+          <div class="price">₪34</div>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="vibe" id="vibe">
+  <div class="wrap">
+    <div class="vibe-head">
+      <h2>למה אנשים נשארים</h2>
+      <span class="kicker" style="margin:0;">הסיבות האמיתיות</span>
+    </div>
+    <div class="vibe-cards">
+      <div class="vibe-card vc-1">
+        <div class="icon">🪴</div>
+        <div>
+          <h3>פינה ירוקה בחורף, מוצללת בקיץ</h3>
+          <p>חצר קטנה עם עציצים שבאמת מקבלים מים</p>
+        </div>
+      </div>
+      <div class="vibe-card vc-2">
+        <div class="icon">🔌</div>
+        <div>
+          <h3>שקעים בכל שולחן</h3>
+          <p>אפשר לעבוד פה שעות בלי לבקש סליחה</p>
+        </div>
+      </div>
+      <div class="vibe-card vc-3">
+        <div class="icon">🎶</div>
+        <div>
+          <h3>פלייליסט שלא נמאס</h3>
+          <p>עומר בוחר את המוזיקה בעצמו, כל שבוע אחרת</h3>
+        </div>
+      </div>
+      <div class="vibe-card vc-4">
+        <div class="icon">🐕</div>
+        <div>
+          <h3>כלבים מתקבלים בברכה</h3>
+          <p>קערת מים בכניסה, תמיד מלאה</p>
+        </div>
+      </div>
+      <div class="vibe-card vc-5">
+        <div class="icon">📖</div>
+        <div>
+          <h3>מדף ספרים להחלפה</h3>
+          <p>תביא אחד, תיקח אחד, אין חוקים נוספים</p>
+        </div>
+      </div>
+      <div class="vibe-card vc-6">
+        <div class="icon">⚡</div>
+        <div>
+          <h3>וויפי שעובד, באמת</h3>
+          <p>הסיסמה כתובה על הקיר, לא צריך לשאול</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="info" id="info">
+  <div class="wrap">
+    <div class="info-grid">
+      <div>
+        <span class="kicker">שעות פתיחה</span>
+        <h2 style="margin-bottom:24px;">מתי אנחנו פה</h2>
+        <div class="hours-row"><span class="day">ראשון–חמישי</span><span class="time">06:30 – 22:00</span></div>
+        <div class="hours-row"><span class="day">שישי</span><span class="time">07:00 – 16:00</span></div>
+        <div class="hours-row"><span class="day">שבת</span><span class="time">08:00 – 22:00</span></div>
+        <div class="hours-row today"><span class="day">היום</span><span class="time">פתוח עד 22:00</span></div>
+      </div>
+      <div class="addr-card">
+        <h3>איך מגיעים</h3>
+        <div class="addr-line"><span class="ic">📍</span><span>רחוב הקפה 12, תל אביב — כניסה מהצד, יש שלט קטן</span></div>
+        <div class="addr-line"><span class="ic">🚲</span><span>חניית אופניים בכניסה, חניון ציבורי 4 דקות הליכה</span></div>
+        <div class="addr-line"><span class="ic">📞</span><span>03-1234567</span></div>
+        <div class="addr-line"><span class="ic">✉️</span><span>shalom@omermeze-cafe.co.il</span></div>
+        <a href="#" class="btn-primary" style="margin-top:8px; display:inline-block;">פתח בוויז</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final">
+  <div class="wrap">
+    <h2>הקפה מתחיל לקרר.<span class="accent"> בוא/י לפני שזה קורה.</span></h2>
+    <a href="#info" class="btn-primary">בוא/י לבקר</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">עומר מיז</div>
+        <p style="max-width:28ch; font-size:0.9rem; line-height:1.6;">בית קפה שכונתי בלב תל אביב. קפה אמיתי, בלי יותר מזה.</p>
+      </div>
+      <div class="foot-col">
+        <h4>ניווט</h4>
+        <a href="#about">הסיפור</a>
+        <a href="#menu">תפריט</a>
+        <a href="#vibe">האווירה</a>
+      </div>
+      <div class="foot-col">
+        <h4>צרו קשר</h4>
+        <a href="tel:031234567">03-1234567</a>
+        <a href="mailto:shalom@omermeze-cafe.co.il">shalom@omermeze-cafe.co.il</a>
+      </div>
+      <div class="foot-col">
+        <h4>עקבו</h4>
+        <a href="#">אינסטגרם</a>
+        <a href="#">פייסבוק</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 הבית קפה של עומר מיז</span>
+      <span>נבנה באהבה ובקפאין</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Menu tab switching
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.menu-panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector(`.menu-panel[data-panel="${tab.dataset.tab}"]`).classList.add('active');
+    });
+  });
+
+  // Item detail data
+  const itemDetails = {
+    espresso:{icon:'☕', name:'אספרסו', price:'₪10', desc:'שוט אחד, קלייה כהה עם גוף מלא וריח שממלא את הפינה. מוגש בכוס חמה כדי שלא יקריר מהר.', tags:['חזק','ללא חלב','מהיר']},
+    hafuch:{icon:'🥛', name:'הפוך', price:'₪14', desc:'אספרסו עם חלב מוקצף ביחס שמשתנה לפי איך מרגישים. מומלץ לבקש קינמון על הקצף.', tags:['קלאסי','חלבי','הכי נמכר']},
+    cappuccino:{icon:'🍫', name:"קפוצ'ינו", price:'₪14', desc:'קצף עבה ויציב, אבקת קקאו על הראש. הכוס קצת יותר קטנה מההפוך כי הקצף עושה את העבודה.', tags:['קצף עבה','איטלקי']},
+    filter:{icon:'🫖', name:'פילטר היום', price:'₪16', desc:'הפולים מתחלפים כל שבוע לפי מה שמגיע מהקלייה. שווה לשאול את הבריסטה מה רץ היום.', tags:['משתנה','עדין','בלי חלב']},
+    herbal:{icon:'🌿', name:'תה צמחים', price:'₪12', desc:'מנטה, זוטה או לואיזה — עלים טריים, לא שקיקים. מוגש בקנקן קטן כדי שיהיה מספיק לשתי כוסות.', tags:['ללא קפאין','צמחי']},
+    hotchoc:{icon:'🍩', name:'שוקו חם', price:'₪16', desc:'שוקולד 70% מומס בחלב חם, בלי תחליפי אבקה. עבה, כבד, ולא בהכרח לילדים.', tags:['מתוק','עבה']},
+    icedcoffee:{icon:'🧊', name:'קפה קר', price:'₪16', desc:'קפה מוגש על קרח עם חלב לבחירה בצד. פשוט ויעיל ליום חם.', tags:['קר','קליל']},
+    icedlatte:{icon:'🧊', name:'איס לאטה', price:'₪18', desc:'שני שוטים על קרח עם חלב. חלב שקדים בלי תוספת מחיר אם מבקשים.', tags:['קר','שתי מנות אספרסו']},
+    lemonade:{icon:'🍋', name:'לימונדה ביתית', price:'₪15', desc:'לימון סחוט טרי עם נענע, בלי תוספת סוכר — מתקתק טבעי מהלימון בלבד.', tags:['ללא קפאין','רענן']},
+    coldbrew:{icon:'🧊', name:'קולד ברו 12 שעות', price:'₪18', desc:'חליטה איטית בקור על פני 12 שעות. חד, חלק, ובלי החמיצות של קפה רגיל שמתקרר.', tags:['קר','חד']},
+    croissant:{icon:'🥐', name:'קרואסון חמאה', price:'₪13', desc:'נאפה כל בוקר במקום, שכבות דקות וקראנצ׳ אמיתי בנגיסה הראשונה.', tags:['נאפה כל בוקר','חמאה']},
+    shakshuka:{icon:'🍳', name:'שקשוקה', price:'₪38', desc:'עגבניות מבושלות לאט עם פלפל, שני ביצים, חלה טרייה לצד לטבילה.', tags:['ארוחת בוקר','חם']},
+    chocolatecake:{icon:'🍫', name:'עוגת שוקולד', price:'₪22', desc:'עוגה לחה עם קצת מלח אטלנטי על הקרם, כדי לאזן את המתיקות.', tags:['מתוק','עשיר']},
+    housesalad:{icon:'🥗', name:'סלט בית', price:'₪34', desc:'עלים טריים, גבינת עיזים ואגוזים קלויים בבית. תוספת קלה ולא כבדה.', tags:['קליל','צמחוני']}
+  };
+
+  const modal = document.getElementById('itemModal');
+  const modalIcon = document.getElementById('modalIcon');
+  const modalName = document.getElementById('modalName');
+  const modalPrice = document.getElementById('modalPrice');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalTags = document.getElementById('modalTags');
+
+  document.querySelectorAll('.menu-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const data = itemDetails[btn.dataset.item];
+      if(!data) return;
+      modalIcon.textContent = data.icon;
+      modalName.textContent = data.name;
+      modalPrice.textContent = data.price;
+      modalDesc.textContent = data.desc;
+      modalTags.innerHTML = data.tags.map(t => `<span class="modal-tag">${t}</span>`).join('');
+      modal.classList.add('open');
+    });
+  });
+
+  function closeModal(){ modal.classList.remove('open'); }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeModal(); });
+</script>
+<div class="modal-overlay" id="itemModal">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" aria-label="סגירה">✕</button>
+    <div class="modal-icon" id="modalIcon">☕</div>
+    <h3 id="modalName">שם הפריט</h3>
+    <div class="modal-price" id="modalPrice">₪0</div>
+    <p class="modal-desc" id="modalDesc">תיאור הפריט</p>
+    <div class="modal-tags" id="modalTags"></div>
+  </div>
+</div>
+
+</body>
+</html>
